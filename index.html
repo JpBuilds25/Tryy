@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>EMBER & OAK | Coffee Roasters</title>
+<meta name="description" content="Slow coffee, intentional spaces. A sanctuary for those who appreciate craft over convenience.">
+<meta name="theme-color" content="#ffffff">
+
+<!-- 🔒 HARDENED SECURITY - Enterprise Level -->
+<meta http-equiv="Content-Security-Policy" content="
+default-src 'self';
+script-src 'self' 'unsafe-inline';
+style-src 'self' 'unsafe-inline';
+img-src 'self' data: https://images.unsplash.com;
+font-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com;
+connect-src 'self';
+frame-ancestors 'none';
+base-uri 'self';
+form-action 'self';
+">
+
+<style>
+/* ---------- RESET + FRESH STRUCTURE ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Inter', 'Poppins', 'Montserrat', sans-serif;
+  background: #ffffff;
+  color: #1e1e1e;
+  overflow-x: hidden;
+  line-height: 1.5;
+}
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* ---------- UNIQUE VARIABLES ---------- */
+:root {
+  --pure-white: #ffffff;
+  --warm-white: #fefcf8;
+  --soft-stone: #f4f2ef;
+  --charcoal-light: #2d2d2d;
+  --ink-black: #1a1a1a;
+  --accent-amber: #bf8f3c;
+  --shadow-elevation: 0 25px 45px -12px rgba(0, 0, 0, 0.08);
+  --border-subtle: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* animated background wave */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 80% 20%, rgba(191, 143, 60, 0.02) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -2;
+}
+
+/* floating particles (aesthetic) */
+.particle {
+  position: fixed;
+  width: 2px;
+  height: 2px;
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: floatParticle 18s infinite linear;
+  z-index: -1;
+}
+
+@keyframes floatParticle {
+  0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+  10% { opacity: 0.5; }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(-20vh) translateX(40px); opacity: 0; }
+}
+
+/* ---------- NAVIGATION (MINIMALIST, FRESH) ---------- */
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px);
+  border-bottom: var(--border-subtle);
+  z-index: 1000;
+  transition: all 0.4s ease;
+}
+
+nav.scrolled {
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+.container {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.nav-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.logo {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 1.5rem;
+  letter-spacing: -0.3px;
+  color: #1a1a1a;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.logo span {
+  font-weight: 300;
+  color: #bf8f3c;
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #2c2c2c;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+  cursor: pointer;
+  position: relative;
+  padding: 6px 0;
+}
+
+/* fresh hover: scale + soft glow */
+.nav-links a:hover {
+  color: #bf8f3c;
+  transform: translateY(-2px);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #bf8f3c;
+  transition: width 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* ---------- HERO - SPLIT LAYOUT (FRESH) ---------- */
+.hero {
+  min-height: 95vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 120px 28px 80px;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: 60px;
+}
+
+.hero-content {
+  animation: slideRight 0.8s ease;
+}
+
+.hero-content h1 {
+  font-size: clamp(2.5rem, 6vw, 4.2rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.hero-content p {
+  font-size: 1.05rem;
+  color: #4a4a4a;
+  margin-bottom: 32px;
+  max-width: 450px;
+  font-family: 'Inter', sans-serif;
+}
+
+.btn-amber {
+  display: inline-block;
+  padding: 14px 36px;
+  background: #1a1a1a;
+  color: white;
+  border: none;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.4s;
+  font-size: 0.9rem;
+  letter-spacing: 0.3px;
+}
+
+.btn-amber:hover {
+  background: #bf8f3c;
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px rgba(191, 143, 60, 0.2);
+}
+
+.hero-image {
+  animation: slideLeft 0.8s ease;
+}
+
+.hero-image img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 32px;
+  box-shadow: var(--shadow-elevation);
+  transition: transform 0.5s;
+}
+
+.hero-image img:hover {
+  transform: scale(1.02);
+}
+
+/* ============================================ */
+/* 📸 GALLERY SECTION - CUSTOMIZABLE PHOTO AREA */
+/* ============================================ */
+/* 
+   🔧 HOW TO ADD YOUR OWN PHOTOS:
+   - Replace src="..." inside each .gallery-card img
+   - You can add/remove cards (keep 4 for balance)
+   - Recommended: 600x600px or 4:3 ratio
+   - Images are fully responsive
+*/
+.gallery {
+  padding: 80px 0;
+  background: #fefcf8;
+}
+
+.gallery-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.gallery-header span {
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #bf8f3c;
+}
+
+.gallery-header h2 {
+  font-size: 2rem;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.gallery-card {
+  overflow: hidden;
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.05);
+  transition: all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+  display: block;
+}
+
+.gallery-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 28px 40px -15px rgba(0, 0, 0, 0.12);
+}
+
+.gallery-card:hover img {
+  transform: scale(1.07);
+}
+
+/* ---------- ABOUT (MINIMALIST TIMELINE STYLE) ---------- */
+.about {
+  padding: 100px 0;
+  background: white;
+}
+
+.about-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  gap: 70px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.about-image {
+  flex: 1;
+  border-radius: 32px;
+  overflow: hidden;
+}
+
+.about-image img {
+  width: 100%;
+  height: auto;
+  transition: 0.5s;
+}
+
+.about-image:hover img {
+  transform: scale(1.02);
+}
+
+.about-text {
+  flex: 1;
+}
+
+.about-text h3 {
+  font-size: 1.8rem;
+  font-weight: 500;
+  margin-bottom: 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.about-text p {
+  color: #555;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.about-stats {
+  display: flex;
+  gap: 32px;
+  margin-top: 32px;
+}
+
+.stat {
+  text-align: left;
+}
+
+.stat h4 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #bf8f3c;
+}
+
+.stat p {
+  font-size: 0.8rem;
+  color: #777;
+  margin: 0;
+}
+
+/* ---------- SERVICES (CARD GRID WITH ICONS) ---------- */
+.services {
+  padding: 100px 0;
+  background: #faf9f7;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.section-header span {
+  font-size: 0.7rem;
+  letter-spacing: 5px;
+  color: #bf8f3c;
+  text-transform: uppercase;
+}
+
+.section-header h2 {
+  font-size: 2.2rem;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.service-item {
+  background: white;
+  padding: 42px 28px;
+  border-radius: 28px;
+  text-align: center;
+  transition: all 0.45s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+  border: 1px solid #eee;
+}
+
+.service-item:hover {
+  transform: translateY(-12px);
+  border-color: #bf8f3c;
+  box-shadow: 0 28px 38px -18px rgba(0, 0, 0, 0.08);
+}
+
+.service-icon {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  display: inline-block;
+  transition: 0.3s;
+}
+
+.service-item:hover .service-icon {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.service-item h3 {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.service-item p {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* ---------- CONTACT (MODERN SOCIAL ROW) ---------- */
+.contact {
+  padding: 100px 0;
+  background: white;
+}
+
+.contact-flex {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  max-width: 1000px;
+  margin: 48px auto 0;
+  padding: 0 20px;
+}
+
+.contact-link {
+  background: #f4f2ef;
+  padding: 18px 36px;
+  border-radius: 60px;
+  text-decoration: none;
+  color: #1e1e1e;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 500;
+  transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+  border: 1px solid transparent;
+}
+
+.contact-link:hover {
+  background: #1a1a1a;
+  color: white;
+  transform: translateY(-6px);
+  gap: 20px;
+  border-color: #bf8f3c;
+}
+
+/* footer */
+.footer {
+  padding: 40px 0;
+  text-align: center;
+  border-top: 1px solid #ececec;
+  font-size: 0.75rem;
+  color: #888;
+}
+
+/* animations */
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideLeft {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* responsive */
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 40px;
+    padding: 140px 24px 60px;
+  }
+  .hero-content p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .about-stats {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+  .nav-wrap {
+    flex-direction: column;
+  }
+  .nav-links {
+    gap: 24px;
+  }
+  .contact-link {
+    padding: 12px 24px;
+    font-size: 0.85rem;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #f0f0f0;
+}
+::-webkit-scrollbar-thumb {
+  background: #bf8f3c;
+  border-radius: 4px;
+}
+</style>
+</head>
+<body>
+
+<!-- floating particles -->
+<div class="particle" style="left: 10%; animation-duration: 22s;"></div>
+<div class="particle" style="left: 30%; animation-duration: 18s; animation-delay: 2s;"></div>
+<div class="particle" style="left: 60%; animation-duration: 25s; animation-delay: 1s;"></div>
+<div class="particle" style="left: 85%; animation-duration: 20s;"></div>
+
+<nav id="navbar">
+  <div class="container nav-wrap">
+    <div class="logo" data-nav="home">EMBER<span>& OAK</span></div>
+    <ul class="nav-links">
+      <li><a data-nav="home">HOME</a></li>
+      <li><a data-nav="about">PHILOSOPHY</a></li>
+      <li><a data-nav="services">OFFERINGS</a></li>
+      <li><a data-nav="contact">VISIT</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO - SPLIT LAYOUT -->
+<section id="home" class="hero">
+  <div class="hero-content">
+    <h1>Slow coffee,<br>intentional space.</h1>
+    <p>Roasted on-site. Brewed with precision. A sanctuary for those who appreciate craft over convenience.</p>
+    <a href="#" class="btn-amber" id="exploreBtn">Discover our story →</a>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=600&h=600&fit=crop" alt="Coffee pour over">
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- 📸 GALLERY SECTION - EDIT YOUR IMAGES HERE   -->
+<!-- ============================================ -->
+<!-- 
+  🔧 INSTRUCTIONS FOR PHOTOS:
+  - Find the <img> tags inside .gallery-card
+  - Replace src="..." with your own image URL
+  - Keep images square or 4:3 for best results
+  - You can replace all 4 images easily
+-->
+<section class="gallery">
+  <div class="container">
+    <div class="gallery-header">
+      <span>VISUAL DIARY</span>
+      <h2>Moments steeped in stillness</h2>
+    </div>
+    <div class="gallery-grid">
+      <!-- PHOTO 1 - Replace src with your image -->
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&h=500&fit=crop" alt="Coffee bar">
+      </div>
+      <!-- PHOTO 2 - Replace src with your image -->
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=500&h=500&fit=crop" alt="Coffee beans">
+      </div>
+      <!-- PHOTO 3 - Replace src with your image -->
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1507133750040-4a8f57021571?w=500&h=500&fit=crop" alt="Latte art">
+      </div>
+      <!-- PHOTO 4 - Replace src with your image -->
+      <div class="gallery-card">
+        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500&h=500&fit=crop" alt="Coffee shop interior">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT (FRESH STRUCTURE) -->
+<section id="about" class="about reveal">
+  <div class="about-container">
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=500&h=500&fit=crop" alt="Roastery">
+    </div>
+    <div class="about-text">
+      <h3>Rooted in ritual,<br>raised on quality.</h3>
+      <p>We source directly from small farms in Ethiopia, Colombia, and Guatemala. Every batch is roasted in-house to highlight origin character — never overdone, never rushed.</p>
+      <div class="about-stats">
+        <div class="stat"><h4>6+</h4><p>Origins</p></div>
+        <div class="stat"><h4>100%</h4><p>Arabica</p></div>
+        <div class="stat"><h4>Daily</h4><p>Fresh Roast</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="services reveal">
+  <div class="container">
+    <div class="section-header">
+      <span>THE OFFERING</span>
+      <h2>What fills your cup</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-item">
+        <div class="service-icon">🔥</div>
+        <h3>House Roast</h3>
+        <p>Seasonal single-origin espresso & filter blends. Rotating selection.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">🧪</div>
+        <h3>Slow Bar</h3>
+        <p>V60, Chemex, Aeropress — dialed in by our certified brewers.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">🌿</div>
+        <h3>Tea Program</h3>
+        <p>Loose-leaf white, green, and oolong from independent growers.</p>
+      </div>
+      <div class="service-item">
+        <div class="service-icon">🥐</div>
+        <h3>Pastry Lab</h3>
+        <p>Croissants, madeleines, and seasonal tarts from local artisans.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION (DIRECT SOCIAL LINKS) -->
+<section id="contact" class="contact reveal">
+  <div class="container">
+    <div class="section-header">
+      <span>CONNECT</span>
+      <h2>Find your way here</h2>
+    </div>
+    <div class="contact-flex">
+      <a href="tel:+14155550123" class="contact-link" rel="noopener">📞 +1 (415) 555-0123</a>
+      <a href="mailto:hello@emberandoak.com" class="contact-link" rel="noopener">✉️ hello@emberandoak.com</a>
+      <a href="https://instagram.com/emberandoak" target="_blank" rel="noopener noreferrer" class="contact-link">📷 @emberandoak</a>
+      <a href="https://facebook.com/emberandoakcoffee" target="_blank" rel="noopener noreferrer" class="contact-link">📘 /emberandoak</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>© 2025 EMBER & OAK — Craft coffee culture.</p>
+  </div>
+</footer>
+
+<script>
+'use strict';
+
+// ========== SECURE, SMOOTH, FRESH INTERACTIONS ==========
+
+// 1. Navigation (secure, no eval)
+document.querySelectorAll('[data-nav]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    const targetId = link.getAttribute('data-nav');
+    const target = document.getElementById(targetId);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// 2. Explore button scrolls to gallery
+const explore = document.getElementById('exploreBtn');
+if (explore) {
+  explore.addEventListener('click', (e) => {
+    e.preventDefault();
+    document.querySelector('.gallery').scrollIntoView({ behavior: 'smooth' });
+  });
+}
+
+// 3. Scroll reveal observer
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('active');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// 4. Navbar style on scroll
+const navBar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 30) navBar.classList.add('scrolled');
+  else navBar.classList.remove('scrolled');
+});
+
+// 5. Fresh hover micro-interaction for cards (3D tilt)
+const cards = document.querySelectorAll('.gallery-card, .service-item');
+cards.forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    card.style.transform = `perspective(800px) rotateY(${x * 3}deg) rotateX(${y * -3}deg) translateY(-8px)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = 'perspective(800px) rotateY(0deg) rotateX(0deg) translateY(0px)';
+  });
+});
+
+// 6. Security: sanitize attributes, safe external links
+(function secure() {
+  document.querySelectorAll('a[target="_blank"]').forEach(link => {
+    if (!link.rel.includes('noopener')) link.rel = 'noopener noreferrer';
+  });
+  document.querySelectorAll('*').forEach(el => {
+    for (let attr of el.attributes) {
+      if (attr.name.startsWith('on') && typeof el[attr.name] === 'function') {
+        el[attr.name] = null;
+        el.removeAttribute(attr.name);
+      }
+    }
+  });
+})();
+
+// 7. Activate visible reveals on load
+window.addEventListener('load', () => {
+  reveals.forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight - 80) el.classList.add('active');
+  });
+});
+</script>
+</body>
+  </html>
